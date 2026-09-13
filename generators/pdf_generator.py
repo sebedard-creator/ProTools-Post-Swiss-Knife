@@ -219,6 +219,14 @@ def _draw_adr_page_chrome(canvas, total_pages, filename, document_label, footer_
     canvas.drawCentredString(page_width / 2, 0.5 * inch, footer_text)
     canvas.restoreState()
 
+def _format_adr_duration(duration):
+    """Display the parser's HH:MM:SS duration as total whole seconds."""
+    seconds = tc_to_seconds(duration)
+    if seconds is None:
+        raise ValueError(f"Durée ADR invalide : {duration}")
+    return f"{seconds} Sec"
+
+
 def create_adr_acteur_pdf(track, track_code, actor_name, filename, output_path):
     """Create ADR recording PDF for actor (ACTEUR version)"""
     from reportlab.lib.pagesizes import landscape, letter
@@ -298,8 +306,7 @@ def create_adr_acteur_pdf(track, track_code, actor_name, filename, output_path):
         # Headers
         headers = [
             Paragraph("<b>CUE</b>", header_style),
-            Paragraph("<b>TC IN</b>", header_style),
-            Paragraph("<b>TC OUT</b>", header_style),
+            Paragraph("<b>TIMECODE</b>", header_style),
             Paragraph("<b>DURÉE</b>", header_style),
             Paragraph("<b>TEXTE</b>", header_style)
         ]
@@ -329,15 +336,14 @@ def create_adr_acteur_pdf(track, track_code, actor_name, filename, output_path):
             
             row = [
                 Paragraph(cue, tc_cell_style),
-                Paragraph(event['start_time'], tc_cell_style),
-                Paragraph(event['end_time'], tc_cell_style),
-                Paragraph(event['duration'][3:], tc_cell_style),  # Remove first 3 characters (00:)
+                Paragraph(f"{event['start_time']}<br/>{event['end_time']}", tc_cell_style),
+                Paragraph(_format_adr_duration(event['duration']), tc_cell_style),
                 make_text_cell(formatted_text, text_cell_style, show_arrow)
             ]
             table_data.append(row)
         
         # Create table with further reduced widths - maximize TEXT column
-        table = Table(table_data, colWidths=[0.5*inch, 0.9*inch, 0.9*inch, 0.7*inch, 7.0*inch], repeatRows=1)
+        table = Table(table_data, colWidths=[0.5*inch, 1.05*inch, 0.6*inch, 7.85*inch], repeatRows=1)
         
         # Style the table
         table.setStyle(TableStyle([
@@ -352,13 +358,16 @@ def create_adr_acteur_pdf(track, track_code, actor_name, filename, output_path):
             
             # Data rows
             ('FONTNAME', (0, 1), (-1, -1), 'Helvetica'),
-            ('ALIGN', (0, 1), (3, -1), 'CENTER'),  # Center CUE and timecodes
-            ('ALIGN', (4, 1), (4, -1), 'LEFT'),     # Left align text
+            ('ALIGN', (0, 1), (2, -1), 'CENTER'),  # Center CUE, timecodes and duration
+            ('ALIGN', (3, 1), (3, -1), 'LEFT'),     # Left align text
             ('VALIGN', (0, 1), (-1, -1), 'TOP'),
             ('GRID', (0, 0), (-1, -1), 0.5, colors.grey),
             ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, colors.HexColor('#F5F5F5')]),
             ('LEFTPADDING', (0, 0), (-1, -1), 6),
             ('RIGHTPADDING', (0, 0), (-1, -1), 6),
+            # Reduced padding keeps the header and compact durations legible.
+            ('LEFTPADDING', (2, 0), (2, -1), 2),
+            ('RIGHTPADDING', (2, 0), (2, -1), 2),
             ('TOPPADDING', (0, 1), (-1, -1), 8),
             ('BOTTOMPADDING', (0, 1), (-1, -1), 8),
         ]))
@@ -482,8 +491,7 @@ def create_adr_technicien_pdf(track, track_code, actor_name, filename, output_pa
         # Headers
         headers = [
             Paragraph("<b>CUE</b>", header_style),
-            Paragraph("<b>TC IN</b>", header_style),
-            Paragraph("<b>TC OUT</b>", header_style),
+            Paragraph("<b>TIMECODE</b>", header_style),
             Paragraph("<b>DURÉE</b>", header_style),
             Paragraph("<b>TEXTE</b>", header_style),
             Paragraph("<b>COMMENTAIRE</b>", header_style),
@@ -517,9 +525,8 @@ def create_adr_technicien_pdf(track, track_code, actor_name, filename, output_pa
             
             row = [
                 Paragraph(cue, tc_cell_style),
-                Paragraph(event['start_time'], tc_cell_style),
-                Paragraph(event['end_time'], tc_cell_style),
-                Paragraph(event['duration'][3:], tc_cell_style),  # Remove first 3 characters (00:)
+                Paragraph(f"{event['start_time']}<br/>{event['end_time']}", tc_cell_style),
+                Paragraph(_format_adr_duration(event['duration']), tc_cell_style),
                 make_text_cell(formatted_text, text_cell_style, show_arrow),
                 Paragraph(formatted_comment, text_cell_style),
                 Paragraph("", tc_cell_style),  # Empty space instead of checkbox
@@ -529,7 +536,7 @@ def create_adr_technicien_pdf(track, track_code, actor_name, filename, output_pa
         
         # Create table with further reduced widths - maximize TEXT and COMMENTAIRE columns
         table = Table(table_data, 
-                     colWidths=[0.45*inch, 0.85*inch, 0.85*inch, 0.65*inch, 3.7*inch, 2.3*inch, 0.6*inch, 0.6*inch],
+                     colWidths=[0.45*inch, 0.95*inch, 0.6*inch, 4.5*inch, 2.3*inch, 0.6*inch, 0.6*inch],
                      repeatRows=1)
         
         # Style the table
@@ -545,9 +552,9 @@ def create_adr_technicien_pdf(track, track_code, actor_name, filename, output_pa
             
             # Data rows
             ('FONTNAME', (0, 1), (-1, -1), 'Helvetica'),
-            ('ALIGN', (0, 1), (3, -1), 'CENTER'),  # Center CUE and timecodes
-            ('ALIGN', (4, 1), (5, -1), 'LEFT'),     # Left align text and comments
-            ('ALIGN', (6, 1), (7, -1), 'CENTER'),   # Center empty take columns
+            ('ALIGN', (0, 1), (2, -1), 'CENTER'),  # Center CUE, timecodes and duration
+            ('ALIGN', (3, 1), (4, -1), 'LEFT'),     # Left align text and comments
+            ('ALIGN', (5, 1), (6, -1), 'CENTER'),   # Center empty take columns
             ('VALIGN', (0, 1), (-1, -1), 'TOP'),
             ('GRID', (0, 0), (-1, -1), 0.5, colors.grey),
             ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, colors.HexColor('#F5F5F5')]),

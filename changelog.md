@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+- ADR RECORDING : DURÉE affiche les secondes totales (ex. `3 Sec`, `63 Sec`); sa colonne est réduite au profit de TEXTE dans les deux PDFs.
+- ADR RECORDING : fusion de TC IN et TC OUT dans une colonne TIMECODE sur deux lignes (entrée au-dessus, sortie au-dessous) pour élargir TEXTE dans les PDFs acteur et technicien.
 - Ajout d'un identifiant gris `ACTEUR` ou `TECHNICIEN` en haut à droite de chaque page des PDFs ADR RECORDING.
 - Suppression de `refactor.py` et `templates/index.old`, fichiers historiques non utilisés.
 
