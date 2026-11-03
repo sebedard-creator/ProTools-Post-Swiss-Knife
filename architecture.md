@@ -13,6 +13,8 @@
 - `/generators/` : Les scripts qui formatent et écrivent le format de sortie (ex: `pdf_generator.py`, `ptx_generator.py`, `pb_notes_ptx_generator.py`).
 - `/pb_notes_sync_template.ptx` : Template exact de Playback Notes Sync pour l'export CSV vers PTX (pistes MIX, DIAL, SFX, STEPS, FOLEY, ADR et CONCEP).
 - `/utils/` : Boîte à outils générique (ex: `text_utils.py` pour nettoyer les strings).
+- `/utils/adr_filenames.py` : Validation de la date d'enregistrement et construction des noms des exports Excel ADR (jour/mois, personnages, projet, suffixe CHARACTER ou TIMECODE).
+- `/csv-to-ptx-mac/` : Compagnon Mac indépendant de Flask. Snapshot généré du convertisseur CSV/PTX et du template, pt_api 1.5.1 épinglé, runtime CPython/PyObjC embarqué et assemblage depuis Windows. Les fichiers générés restent ignorés dans ce sous-dossier.
 
 ## Conventions et Règles Strictes
 1. **Aucun fichier persistant par requête** : Les fichiers entrants et sortants passent par `tempfile.TemporaryDirectory()` puis sont retournés avec `io.BytesIO`. Le backend doit supporter de multiples utilisateurs en parallèle sans collision ni conservation des uploads.

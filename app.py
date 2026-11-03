@@ -20,6 +20,7 @@ from parsers.avid_parser import parse_cue_sheet, parse_markers
 from generators.pdf_generator import create_pdf, create_markers_pdf, create_adr_acteur_pdf, create_adr_technicien_pdf
 from generators.excel_generator import create_excel, create_excel_tc_order
 from utils.text_utils import extract_track_code_and_actor
+from utils.adr_filenames import build_adr_excel_filename
 from parsers.excel_parser import parse_excel_markers
 from generators.ptx_generator import create_markers_ptx
 from generators.pb_notes_ptx_generator import create_pb_notes_ptx
@@ -155,7 +156,9 @@ def upload_file():
                     
                 elif output_format == 'adr':
                     # Generate Excel for ADR VALIDATION
-                    excel_filename = title + '_CHARACTER_ORDER.xlsx'
+                    excel_filename = build_adr_excel_filename(
+                        file.filename, data['tracks'], request.form.get('recording_date', ''), 'CHARACTER'
+                    )
                     excel_path = os.path.join(temp_dir, excel_filename)
                     create_excel(data, excel_path)
                     
@@ -165,7 +168,9 @@ def upload_file():
                     
                 elif output_format == 'adr_tc_order':
                     # Generate Excel for ADR TC ORDER
-                    excel_filename = title + '_TC_ORDER.xlsx'
+                    excel_filename = build_adr_excel_filename(
+                        file.filename, data['tracks'], request.form.get('recording_date', ''), 'TIMECODE'
+                    )
                     excel_path = os.path.join(temp_dir, excel_filename)
                     create_excel_tc_order(data, excel_path)
                     

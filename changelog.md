@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+- Compagnon `csv-to-ptx-mac/` : app Mac Intel autonome CSV vers PTX, dépôt sur l'icône sans fenêtre principale, sortie à côté du CSV et fermeture automatique. Runtime embarqué, génération identique au service, publication sans écrasement, assemblage Windows et tests du moteur; lancement natif Mac à confirmer.
+- Exports Excel ADR : date d'enregistrement obligatoire dans le formulaire; noms compacts `JJ-Mois_PERSONNAGES_PROJET_CHARACTER.xlsx` ou `..._TIMECODE.xlsx`, sans année. Les personnages proviennent des pistes et le code d'épisode du nom source (si reconnu).
 - ADR RECORDING : DURÉE affiche les secondes totales (ex. `3 Sec`, `63 Sec`); sa colonne est réduite au profit de TEXTE dans les deux PDFs.
 - ADR RECORDING : fusion de TC IN et TC OUT dans une colonne TIMECODE sur deux lignes (entrée au-dessus, sortie au-dessous) pour élargir TEXTE dans les PDFs acteur et technicien.
 - Ajout d'un identifiant gris `ACTEUR` ou `TECHNICIEN` en haut à droite de chaque page des PDFs ADR RECORDING.

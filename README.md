@@ -17,6 +17,8 @@ The application provides a simple drag-and-drop web interface allowing you to co
 - **ADR TC ORDER**: Creates an Excel file containing all cues from all characters in a single list sorted by timecode.
 - **ADR RECORDING**: Generates a ZIP file containing two PDFs per character (ACTOR sheet and TECHNICIAN sheet with alternative takes). Both layouts combine TC IN (top) and TC OUT (bottom) in a single `TIMECODE` column and show total seconds in a compact duration column (e.g. `3 Sec`, `63 Sec`) to give more width to dialogue text. Every page carries a grey `ACTEUR` or `TECHNICIEN` identifier in its upper-right corner.
 
+For either ADR Excel export, select the **recording date** in the form. Download names use `DD-Mon_CHARACTERS_PROJECT_CHARACTER.xlsx` or `DD-Mon_CHARACTERS_PROJECT_TIMECODE.xlsx`, for example `15-Oct_CAMILLE-LUCINDA_A148_CHARACTER.xlsx`. The filename omits the year; months are `Jan`, `Fev`, `Mar`, `Avr`, `Mai`, `Juin`, `Juil`, `Aout`, `Sep`, `Oct`, `Nov`, `Dec`. Character names come from the portion before `[CODE]{ACTOR}` in each track name, with duplicates removed. Episode codes consisting of one uppercase letter followed by at least three digits (e.g. `A148`) are extracted from the source filename; otherwise its stem is retained as the project name.
+
 ### 🔄 Conversions & Session Formats
 - **CSV TO EDL**: Converts a CSV file (from a notes template) into a Pro Tools EDL (.edl).
 - **CSV TO PDF (TC ORDER)**: Converts a notes CSV into a PDF sorted by timecode.
@@ -27,6 +29,10 @@ The application provides a simple drag-and-drop web interface allowing you to co
 #### CSV TO PTX — Playback Notes Sync format
 
 The CSV must be UTF-8 and contain the standard headers `TIME CODE`, `MIX`, `DIAL`, `FX`, `STP`, `FOL`, `ADR`, `CON`, `DONE`, and `NOTES`. One category must be marked `X` on every exported row. `FX`, `STP`, `FOL`, and `CON` map respectively to the template tracks `SFX`, `STEPS`, `FOLEY`, and `CONCEP`; clip-group names come from `NOTES`.
+
+### Mac companion — CSV to PTX
+
+The independent [CSV to PTX Mac companion](csv-to-ptx-mac/README.md) accepts CSV files dropped onto its app icon. It works offline with an embedded runtime, creates PTX files beside the CSVs, preserves existing outputs and quits automatically. The initial build targets Intel Macs running macOS Monterey or later, following Mimetic's packaging approach. Sources, build tools and validation are isolated under `csv-to-ptx-mac/`; native Mac validation is still required.
 
 ## 🚀 Usage (Local vs Cloud)
 

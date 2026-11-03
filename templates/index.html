@@ -190,14 +190,14 @@
                             <input type="radio" name="format" value="adr">
                             <span class="radio-label">
                                 <span class="radio-title">📊 ADR CHARACTER ORDER</span>
-                                <span class="radio-desc">Excel groupé par personnage avec nombre de lignes — .txt → _CHARACTER_ORDER.xlsx</span>
+                                <span class="radio-desc">Excel groupé par personnage avec nombre de lignes — .txt → _CHARACTER.xlsx</span>
                             </span>
                         </label>
                         <label class="radio-option">
                             <input type="radio" name="format" value="adr_tc_order">
                             <span class="radio-label">
                                 <span class="radio-title">🕐 ADR TC ORDER</span>
-                                <span class="radio-desc">Excel de tous les cues triés par timecode — .txt → _TC_ORDER.xlsx</span>
+                                <span class="radio-desc">Excel de tous les cues triés par timecode — .txt → _TIMECODE.xlsx</span>
                             </span>
                         </label>
                         <label class="radio-option">
@@ -248,6 +248,12 @@
                         </label>
                     </div>
 
+                </div>
+
+                <div id="recordingDateSelection" hidden style="margin-top: 12px; padding: 12px; background: #f0f2ff; border-radius: 8px;">
+                    <label for="recordingDate" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px;">Date d'enregistrement</label>
+                    <input type="date" id="recordingDate" name="recording_date" disabled style="padding: 8px; border: 1px solid #bbb; border-radius: 6px; font: inherit;">
+                    <p style="font-size: 11px; color: #666; margin-top: 8px;">Exemple de nom : 15-Oct_CAMILLE-LUCINDA_A148_CHARACTER.xlsx</p>
                 </div>
 
                 <div id="modeSelection" style="display: none; margin-top: 12px; padding: 12px; background: #f0f2ff; border-radius: 8px; border: 2px solid #667eea;">
@@ -309,7 +315,8 @@
                     <div class="help-item-desc">
                         Crée un fichier Excel organisé par personnage. Chaque section affiche le nom suivi du nombre de lignes (ex: <em>VALÉRIE - Catherine Chabot - 16 Lignes</em>), puis les cues avec timecodes, durée, texte et commentaire. Surlignage jaune automatique pour les mots-clés <em>VALIDER</em>, <em>TBC</em> ou <em>TBW</em>.<br>
                         <strong>Dans Pro Tools :</strong> File → Export → Session Text, tout désélectionner sauf <em>"Include Track EDLs"</em>.<br>
-                        <strong>Entrée :</strong> .txt &nbsp;|&nbsp; <strong>Sortie :</strong> _CHARACTER_ORDER.xlsx
+                        Renseigner la date d'enregistrement : le nom de fichier reprend le jour et le mois, les personnages et le projet, puis se termine par <em>CHARACTER</em>.<br>
+                        <strong>Entrée :</strong> .txt &nbsp;|&nbsp; <strong>Sortie :</strong> _CHARACTER.xlsx
                     </div>
                 </div>
                 <div class="help-item">
@@ -317,7 +324,8 @@
                     <div class="help-item-desc">
                         Crée un fichier Excel avec tous les cues de tous les personnages dans une liste unique triée par timecode. Chaque ligne inclut un numéro séquentiel par personnage (ex: <em>VAL001, VAL002…</em>), le nom du personnage, les timecodes, la durée, le texte et le commentaire.<br>
                         <strong>Dans Pro Tools :</strong> File → Export → Session Text, tout désélectionner sauf <em>"Include Track EDLs"</em>.<br>
-                        <strong>Entrée :</strong> .txt &nbsp;|&nbsp; <strong>Sortie :</strong> _TC_ORDER.xlsx
+                        Renseigner la date d'enregistrement : le nom de fichier reprend le jour et le mois, les personnages et le projet, puis se termine par <em>TIMECODE</em>.<br>
+                        <strong>Entrée :</strong> .txt &nbsp;|&nbsp; <strong>Sortie :</strong> _TIMECODE.xlsx
                     </div>
                 </div>
                 <div class="help-item">
@@ -378,9 +386,19 @@
         const uploadForm = document.getElementById('uploadForm');
         const processing = document.getElementById('processing');
         const modeSelection = document.getElementById('modeSelection');
+        const recordingDateSelection = document.getElementById('recordingDateSelection');
+        const recordingDate = document.getElementById('recordingDate');
         const helpLink = document.getElementById('helpLink');
         const helpModal = document.getElementById('helpModal');
         const closeModal = document.getElementById('closeModal');
+
+        function updateRecordingDate(format) {
+            const needsDate = format === 'adr' || format === 'adr_tc_order';
+            recordingDateSelection.hidden = !needsDate;
+            recordingDate.disabled = !needsDate;
+            recordingDate.required = needsDate;
+        }
+        updateRecordingDate(document.querySelector('input[name="format"]:checked').value);
 
         helpLink.addEventListener('click', (e) => { e.preventDefault(); helpModal.style.display = 'block'; });
         closeModal.addEventListener('click', () => { helpModal.style.display = 'none'; });
@@ -456,6 +474,7 @@
 
         uploadForm.addEventListener('submit', (e) => {
             e.preventDefault();
+            if (!uploadForm.reportValidity()) return;
             const format = document.querySelector('input[name="format"]:checked').value;
             let action = '/upload';
             if (format === 'markers') action = '/markers';
@@ -474,6 +493,7 @@
         document.querySelectorAll('input[name="format"]').forEach(radio => {
             radio.addEventListener('change', (e) => {
                 const format = e.target.value;
+                updateRecordingDate(format);
                 modeSelection.style.display = format === 'csv_to_aaf' ? 'block' : 'none';
                 const labels = {
                     markers: 'Exporter les markers',

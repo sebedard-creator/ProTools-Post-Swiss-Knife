@@ -1,0 +1,5 @@
+build/
+dist/
+payload/
+.build-venv/
+!requirements-assembly.txt
