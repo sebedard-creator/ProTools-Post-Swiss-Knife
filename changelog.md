@@ -1,6 +1,7 @@
 # Changelog
 
 ## [Unreleased]
+- XLS TO PTX MARKERS : le commentaire Excel remplit maintenant le nom et le champ Comments de chaque marqueur. Le nom conserve sa limite de 250 caractères; Comments conserve le texte complet. Dépendance du service `pt_api` verrouillée à 1.6.3 pour utiliser les commentaires natifs.
 - Compagnon `csv-to-ptx-mac/` : app Mac Intel autonome CSV vers PTX, dépôt sur l'icône sans fenêtre principale, sortie à côté du CSV et fermeture automatique. Runtime embarqué, génération identique au service, publication sans écrasement, assemblage Windows et tests du moteur; lancement natif Mac à confirmer.
 - Exports Excel ADR : date d'enregistrement obligatoire dans le formulaire; noms compacts `JJ-Mois_PERSONNAGES_PROJET_CHARACTER.xlsx` ou `..._TIMECODE.xlsx`, sans année. Les personnages proviennent des pistes et le code d'épisode du nom source (si reconnu).
 - ADR RECORDING : DURÉE affiche les secondes totales (ex. `3 Sec`, `63 Sec`); sa colonne est réduite au profit de TEXTE dans les deux PDFs.

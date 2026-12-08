@@ -23,7 +23,7 @@ For either ADR Excel export, select the **recording date** in the form. Download
 - **CSV TO EDL**: Converts a CSV file (from a notes template) into a Pro Tools EDL (.edl).
 - **CSV TO PDF (TC ORDER)**: Converts a notes CSV into a PDF sorted by timecode.
 - **CSV TO AAF (FAKE AUDIO TRACKS)**: Direct conversion from a CSV to an AAF containing empty audio clips, with a mode suffix (Production or Sound Design).
-- **XLS TO PTX MARKERS**: Generates a native Pro Tools session (`.ptx`) containing a Memory Locations (markers) track at 23.976 fps directly from an Excel file. Powered by the custom `pt_api` for native decryption, it automatically maps columns and bypasses Pro Tools' character limits.
+- **XLS TO PTX MARKERS**: Generates a native Pro Tools session (`.ptx`) containing a Memory Locations (markers) track at 23.976 fps directly from an Excel file. The parsed Excel comment (Description plus any Notes particulières) populates both the marker name and its Comments field. Names retain the existing 250-character limit; Comments preserve the full text.
 - **CSV TO PTX**: Rebuilds a native Playback Notes Sync session from its UTF-8 CSV export. Each note becomes a 2-second empty Clip Group at the correct timecode, using the same tracks and PTX template as the mobile app. The accepted time formats are compact `MMSS` (for example `4112`) and legacy session timecode `HH:MM:SS:` (for example `10:41:12:`); impossible timecodes are rejected with their CSV line number.
 
 #### CSV TO PTX — Playback Notes Sync format
@@ -55,7 +55,7 @@ The application is 100% cloud-ready (managed entirely in RAM via `io.BytesIO` an
 - **PDF Manipulation**: ReportLab
 - **Excel Manipulation**: OpenPyXL
 - **AAF Manipulation**: pyaaf2
-- **PTX Manipulation**: Custom native API (`pt_api` 1.5.1) loaded from Git through `requirements.txt`.
+- **PTX Manipulation**: Custom native API (`pt_api` 1.6.3) loaded from Git through `requirements.txt`.
 - The project includes a `.gitignore` and `requirements.txt` ready for production.
 
 ## 📄 License

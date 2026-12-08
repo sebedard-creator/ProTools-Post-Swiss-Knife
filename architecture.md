@@ -3,7 +3,7 @@
 ## Stack Technique
 - **Backend** : Python 3.11 avec le framework web Flask.
 - **Frontend** : HTML, CSS Vanille, JS (dans `index.html`) pour une application single-page (SPA).
-- **Dépendances tierces** : `openpyxl` (lecture/écriture Excel), `pyaaf2` (génération AAF), `reportlab` (génération PDF) et `pt_api` 1.5.1 (sessions Pro Tools `.ptx`).
+- **Dépendances tierces** : `openpyxl` (lecture/écriture Excel), `pyaaf2` (génération AAF), `reportlab` (génération PDF) et `pt_api` 1.6.3 (sessions Pro Tools `.ptx`, commentaires natifs des marqueurs inclus).
 - **PTX** : `pt_api` est installé depuis Git, dans la version verrouillée par `requirements.txt`; aucune dépendance locale `Y:\pt_api` n'est requise.
 
 ## Structure du Projet

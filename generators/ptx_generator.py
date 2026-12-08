@@ -20,9 +20,8 @@ def create_markers_ptx(markers, output_path):
     # Injecter les markers
     for marker in markers:
         tc = marker['tc_in']
-        name = marker.get('comment', 'Marker')
-        if not name:
-            name = "Marker"
+        comment = marker.get('comment') or ''
+        name = comment or "Marker"
             
         # S'assurer du format HH:MM:SS:FF
         tc = tc.replace(';', ':')
@@ -36,7 +35,7 @@ def create_markers_ptx(markers, output_path):
             # Convertir le timecode en samples
             tc_samples = engine.timecode_to_samples(hh, mm, ss, ff)
             
-            session.add_marker(name, tc_samples)
+            session.add_marker(name, tc_samples, comment=comment)
         
     # Sauvegarder la session finale
     session.save(output_path)
